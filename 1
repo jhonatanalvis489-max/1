@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚖️ Lex Quest — Introducción al Derecho</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --deep: #0A0A14;
+    --navy: #0D1B3E;
+    --navy2: #112244;
+    --crimson: #8B1A1A;
+    --crimson2: #B22222;
+    --parchment: #F5EDD6;
+    --parchment2: #EDD9A3;
+    --text-light: #F0E6C8;
+    --green: #2E7D32;
+    --green2: #4CAF50;
+    --shadow: 0 8px 40px rgba(0,0,0,0.7);
+  }
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+font-family: ‘Crimson Pro’, serif;
+background: var(–deep);
+color: var(–text-light);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ── ESTRELLAS DE FONDO ── */
+#stars {
+position: fixed; inset: 0; pointer-events: none; z-index: 0;
+background:
+radial-gradient(ellipse at 20% 20%, rgba(13,27,62,0.8) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.3) 0%, transparent 50%),
+#0A0A14;
+}
+#stars::before {
+content:’’;
+position:absolute; inset:0;
+background-image:
+radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+radial-gradient(1px 1px at 30% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+radial-gradient(1.5px 1.5px at 60% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+radial-gradient(1.5px 1.5px at 90% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+radial-gradient(1px 1px at 45% 55%, rgba(201,168,76,0.5) 0%, transparent 100%);
+}
+
+.screen { position:relative; z-index:1; display:none; }
+.screen.active { display:flex; }
+
+/* ══════════════════════════
+PANTALLA INICIO
+══════════════════════════ */
+#screen-intro {
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+padding: 40px 20px;
+text-align: center;
+}
+
+.scales-icon {
+font-size: 80px;
+animation: float 3s ease-in-out infinite;
+filter: drop-shadow(0 0 30px rgba(201,168,76,0.7));
+margin-bottom: 20px;
+}
+@keyframes float {
+0%,100%{transform:translateY(0) rotate(-2deg);}
+50%{transform:translateY(-15px) rotate(2deg);}
+}
+
+.game-title {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: clamp(2.5rem, 6vw, 5rem);
+color: var(–gold-light);
+text-shadow: 0 0 40px rgba(201,168,76,0.8), 0 0 80px rgba(201,168,76,0.4);
+line-height: 1.1;
+margin-bottom: 10px;
+animation: titleGlow 2s ease-in-out infinite alternate;
+}
+@keyframes titleGlow {
+from { text-shadow: 0 0 30px rgba(201,168,76,0.6), 0 0 60px rgba(201,168,76,0.3); }
+to   { text-shadow: 0 0 50px rgba(201,168,76,1), 0 0 100px rgba(201,168,76,0.6); }
+}
+
+.subtitle {
+font-family: ‘Cinzel’, serif;
+font-size: clamp(1rem, 2.5vw, 1.4rem);
+color: var(–parchment2);
+letter-spacing: 4px;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.tagline {
+font-size: 1.1rem;
+color: rgba(240,230,200,0.7);
+font-style: italic;
+margin-bottom: 40px;
+}
+
+/* PROGRESS BAR GLOBAL */
+.xp-bar-container {
+width: 320px;
+margin: 0 auto 30px;
+background: rgba(255,255,255,0.1);
+border: 1px solid var(–gold-dark);
+border-radius: 20px;
+height: 14px;
+overflow: hidden;
+display: none;
+}
+.xp-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–gold-dark), var(–gold-light));
+border-radius: 20px;
+transition: width 0.8s ease;
+width: 0%;
+}
+.xp-label {
+font-family:‘Cinzel’,serif;
+font-size:0.8rem;
+color:var(–gold);
+text-align:center;
+margin-top:5px;
+}
+
+/* NOMBRE INPUT */
+.name-section {
+margin-bottom: 30px;
+}
+.name-section label {
+font-family: ‘Cinzel’, serif;
+font-size: 1rem;
+color: var(–gold);
+display: block;
+margin-bottom: 10px;
+letter-spacing: 2px;
+}
+.name-section input {
+background: rgba(255,255,255,0.05);
+border: 1px solid var(–gold-dark);
+border-radius: 8px;
+padding: 12px 20px;
+color: var(–parchment);
+font-family: ‘Crimson Pro’, serif;
+font-size: 1.1rem;
+width: 280px;
+text-align: center;
+outline: none;
+transition: border-color 0.3s, box-shadow 0.3s;
+}
+.name-section input:focus {
+border-color: var(–gold);
+box-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+
+/* BOTONES */
+.btn-gold {
+display: inline-block;
+padding: 16px 48px;
+background: linear-gradient(135deg, var(–gold-dark) 0%, var(–gold) 50%, var(–gold-dark) 100%);
+border: 2px solid var(–gold-light);
+border-radius: 4px;
+font-family: ‘Cinzel’, serif;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(–deep);
+letter-spacing: 3px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+position: relative;
+overflow: hidden;
+}
+.btn-gold::before {
+content:’’;
+position:absolute;
+top:-50%; left:-50%;
+width:200%; height:200%;
+background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+transform: scale(0);
+transition: transform 0.5s;
+}
+.btn-gold:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 30px rgba(201,168,76,0.6);
+}
+.btn-gold:hover::before { transform:scale(1); }
+.btn-gold:active { transform:translateY(1px); }
+
+/* MAPA DE NIVELES */
+.levels-preview {
+display: flex;
+gap: 16px;
+margin-top: 30px;
+flex-wrap: wrap;
+justify-content: center;
+}
+.level-badge {
+background: rgba(13,27,62,0.8);
+border: 1px solid var(–gold-dark);
+border-radius: 8px;
+padding: 12px 18px;
+font-family:‘Cinzel’,serif;
+font-size:0.75rem;
+color: var(–gold);
+text-align:center;
+min-width:100px;
+transition: all 0.3s;
+}
+.level-badge .level-icon { font-size:1.6rem; display:block; margin-bottom:4px; }
+.level-badge.locked { opacity:0.4; filter:grayscale(1); }
+
+/* ══════════════════════════
+PANTALLA MAPA
+══════════════════════════ */
+#screen-map {
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+padding: 30px 20px;
+}
+
+.hud {
+display: flex;
+gap: 20px;
+align-items: center;
+background: rgba(13,27,62,0.8);
+border: 1px solid var(–gold-dark);
+border-radius: 12px;
+padding: 12px 24px;
+margin-bottom: 30px;
+flex-wrap: wrap;
+justify-content: center;
+}
+.hud-item {
+font-family:‘Cinzel’,serif;
+font-size:0.85rem;
+color:var(–gold);
+display:flex;
+align-items:center;
+gap:6px;
+}
+.hud-item span.val {
+color:var(–parchment);
+font-weight:700;
+}
+
+.map-title {
+font-family:‘Cinzel Decorative’,serif;
+font-size:clamp(1.4rem,3vw,2.2rem);
+color:var(–gold-light);
+text-align:center;
+margin-bottom:8px;
+}
+.map-sub {
+font-style:italic;
+color:rgba(240,230,200,0.6);
+text-align:center;
+margin-bottom:30px;
+}
+
+.map-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+gap: 20px;
+max-width: 900px;
+width: 100%;
+}
+
+.mission-card {
+background: linear-gradient(135deg, rgba(13,27,62,0.9), rgba(10,10,20,0.95));
+border: 2px solid var(–gold-dark);
+border-radius: 12px;
+padding: 24px 20px;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+.mission-card::before {
+content:’’;
+position:absolute;
+inset:0;
+background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.08));
+pointer-events:none;
+}
+.mission-card:hover:not(.locked-card) {
+border-color: var(–gold);
+transform: translateY(-6px);
+box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+}
+.mission-card.locked-card {
+opacity: 0.5;
+cursor: not-allowed;
+filter: grayscale(0.5);
+}
+.mission-card.completed-card {
+border-color: var(–green2);
+box-shadow: 0 0 20px rgba(76,175,80,0.3);
+}
+
+.mission-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.mission-num {
+font-family:‘Cinzel’,serif;
+font-size:0.7rem;
+color:var(–gold-dark);
+letter-spacing:3px;
+text-transform:uppercase;
+margin-bottom:4px;
+}
+.mission-name {
+font-family:‘Cinzel’,serif;
+font-size:1rem;
+color:var(–gold-light);
+margin-bottom:8px;
+line-height:1.3;
+}
+.mission-desc {
+font-size:0.9rem;
+color:rgba(240,230,200,0.7);
+line-height:1.5;
+}
+.mission-stars { font-size:1.1rem; margin-top:10px; }
+.mission-xp {
+font-family:‘Cinzel’,serif;
+font-size:0.75rem;
+color:var(–gold);
+margin-top:6px;
+}
+
+/* ══════════════════════════
+PANTALLA QUIZ
+══════════════════════════ */
+#screen-quiz {
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+padding: 30px 20px;
+}
+
+.quiz-header {
+width:100%;
+max-width:750px;
+margin-bottom:20px;
+}
+.quiz-nav {
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+}
+.btn-back {
+background:none;
+border:1px solid var(–gold-dark);
+color:var(–gold);
+font-family:‘Cinzel’,serif;
+font-size:0.8rem;
+padding:8px 16px;
+border-radius:6px;
+cursor:pointer;
+transition:all 0.3s;
+}
+.btn-back:hover { border-color:var(–gold); background:rgba(201,168,76,0.1); }
+
+.quiz-progress {
+display:flex;
+gap:6px;
+align-items:center;
+}
+.q-dot {
+width:10px; height:10px;
+border-radius:50%;
+background:rgba(255,255,255,0.2);
+transition:all 0.3s;
+}
+.q-dot.done { background:var(–gold); }
+.q-dot.current { background:var(–gold-light); box-shadow:0 0 8px var(–gold); }
+
+.timer-bar {
+height:4px;
+background:rgba(255,255,255,0.1);
+border-radius:2px;
+overflow:hidden;
+margin-bottom:20px;
+}
+.timer-fill {
+height:100%;
+background:linear-gradient(90deg, var(–crimson2), var(–gold));
+border-radius:2px;
+transition:width 0.1s linear;
+}
+
+.question-box {
+background: linear-gradient(135deg, rgba(13,27,62,0.9), rgba(10,10,20,0.95));
+border: 2px solid var(–gold-dark);
+border-radius: 16px;
+padding: 32px 36px;
+max-width: 750px;
+width: 100%;
+box-shadow: var(–shadow);
+position: relative;
+}
+.question-box::after {
+content:’’;
+position:absolute;
+top:0; left:50%;
+transform:translateX(-50%);
+width:60%;
+height:1px;
+background:linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+
+.q-category {
+font-family:‘Cinzel’,serif;
+font-size:0.7rem;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(–gold-dark);
+margin-bottom:8px;
+}
+.q-number {
+font-family:‘Cinzel’,serif;
+font-size:0.85rem;
+color:var(–gold);
+margin-bottom:16px;
+}
+.q-text {
+font-size:1.25rem;
+line-height:1.7;
+color:var(–parchment);
+margin-bottom:28px;
+font-weight:300;
+}
+
+.answers-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+@media(max-width:520px){ .answers-grid{ grid-template-columns:1fr; } }
+
+.answer-btn {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.3);
+border-radius: 10px;
+padding: 14px 18px;
+color: var(–parchment);
+font-family: ‘Crimson Pro’, serif;
+font-size: 1rem;
+text-align: left;
+cursor: pointer;
+transition: all 0.25s;
+display: flex;
+align-items: center;
+gap: 12px;
+line-height: 1.4;
+}
+.answer-btn:hover:not(:disabled) {
+background: rgba(201,168,76,0.1);
+border-color: var(–gold);
+transform: translateX(4px);
+}
+.answer-btn .answer-letter {
+font-family:‘Cinzel’,serif;
+font-size:0.85rem;
+font-weight:700;
+color:var(–gold);
+min-width:20px;
+}
+.answer-btn.correct {
+background: rgba(46,125,50,0.3);
+border-color: var(–green2);
+color: #A5D6A7;
+}
+.answer-btn.wrong {
+background: rgba(139,26,26,0.3);
+border-color: var(–crimson2);
+color: #EF9A9A;
+}
+
+.feedback-box {
+display:none;
+margin-top:20px;
+padding:16px 20px;
+border-radius:10px;
+font-size:1rem;
+line-height:1.6;
+animation: fadeInUp 0.4s ease;
+}
+.feedback-box.show { display:block; }
+.feedback-box.ok {
+background:rgba(46,125,50,0.2);
+border:1px solid var(–green2);
+color:#A5D6A7;
+}
+.feedback-box.fail {
+background:rgba(139,26,26,0.2);
+border:1px solid var(–crimson2);
+color:#EF9A9A;
+}
+
+@keyframes fadeInUp {
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.btn-next {
+display:none;
+margin:20px auto 0;
+padding:14px 40px;
+background:linear-gradient(135deg,var(–gold-dark),var(–gold));
+border:none;
+border-radius:8px;
+font-family:‘Cinzel’,serif;
+font-size:0.95rem;
+color:var(–deep);
+font-weight:700;
+letter-spacing:2px;
+cursor:pointer;
+transition:all 0.3s;
+text-transform:uppercase;
+}
+.btn-next.show { display:block; }
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(201,168,76,0.4); }
+
+/* ══════════════════════════
+PANTALLA RESULTADO MISIÓN
+══════════════════════════ */
+#screen-result {
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:40px 20px;
+text-align:center;
+}
+
+.result-stars { font-size:3rem; margin-bottom:16px; animation:starPop 0.6s ease; }
+@keyframes starPop {
+0%{transform:scale(0) rotate(-20deg);}
+60%{transform:scale(1.3) rotate(5deg);}
+100%{transform:scale(1) rotate(0);}
+}
+
+.result-title {
+font-family:‘Cinzel Decorative’,serif;
+font-size:clamp(2rem,5vw,3.5rem);
+color:var(–gold-light);
+text-shadow:0 0 40px rgba(201,168,76,0.6);
+margin-bottom:10px;
+}
+.result-score {
+font-family:‘Cinzel’,serif;
+font-size:1.3rem;
+color:var(–parchment2);
+margin-bottom:8px;
+}
+.result-xp {
+font-size:1rem;
+color:var(–gold);
+margin-bottom:30px;
+font-style:italic;
+}
+.result-fact {
+background:rgba(13,27,62,0.8);
+border:1px solid var(–gold-dark);
+border-radius:12px;
+padding:20px 28px;
+max-width:580px;
+font-size:1.05rem;
+line-height:1.7;
+color:var(–parchment);
+margin-bottom:30px;
+font-style:italic;
+}
+.result-fact strong { color:var(–gold-light); font-style:normal; }
+
+/* ══════════════════════════
+PANTALLA FINAL
+══════════════════════════ */
+#screen-final {
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:40px 20px;
+text-align:center;
+}
+
+.trophy { font-size:6rem; animation:float 3s ease-in-out infinite; filter:drop-shadow(0 0 30px gold); }
+.final-title {
+font-family:‘Cinzel Decorative’,serif;
+font-size:clamp(1.8rem,4vw,3rem);
+color:var(–gold-light);
+margin:20px 0 10px;
+}
+.final-name {
+font-size:1.6rem;
+color:var(–parchment);
+margin-bottom:20px;
+}
+.final-stats {
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin:20px 0;
+}
+.stat-box {
+background:rgba(13,27,62,0.8);
+border:1px solid var(–gold-dark);
+border-radius:10px;
+padding:20px 28px;
+min-width:130px;
+}
+.stat-val {
+font-family:‘Cinzel Decorative’,serif;
+font-size:2.2rem;
+color:var(–gold-light);
+display:block;
+}
+.stat-lbl {
+font-family:‘Cinzel’,serif;
+font-size:0.7rem;
+color:var(–gold-dark);
+letter-spacing:2px;
+text-transform:uppercase;
+margin-top:4px;
+}
+
+.certificate {
+background:linear-gradient(135deg,rgba(13,27,62,0.9),rgba(10,10,20,0.95));
+border:2px solid var(–gold);
+border-radius:16px;
+padding:30px 40px;
+max-width:560px;
+margin:24px 0;
+position:relative;
+}
+.certificate::before,.certificate::after {
+content:‘⚜’;
+position:absolute;
+font-size:1.5rem;
+color:var(–gold-dark);
+}
+.certificate::before{top:12px;left:16px;}
+.certificate::after{bottom:12px;right:16px;}
+.cert-text {
+font-family:‘Cinzel’,serif;
+font-size:0.85rem;
+letter-spacing:2px;
+color:var(–gold-dark);
+text-transform:uppercase;
+margin-bottom:8px;
+}
+.cert-name {
+font-family:‘Cinzel Decorative’,serif;
+font-size:1.6rem;
+color:var(–gold-light);
+margin-bottom:8px;
+}
+.cert-body {
+font-size:1rem;
+color:var(–parchment);
+line-height:1.6;
+}
+
+/* ══ DECORATIVE DIVIDER ══ */
+.divider {
+width:200px;
+height:1px;
+background:linear-gradient(90deg,transparent,var(–gold),transparent);
+margin:20px auto;
+}
+.ornament {
+text-align:center;
+color:var(–gold-dark);
+font-size:1.2rem;
+margin:8px 0;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#0A0A14;}
+::-webkit-scrollbar-thumb{background:var(–gold-dark);border-radius:3px;}
+</style>
+
+</head>
+<body>
+<div id="stars"></div>
+
+<!-- ══════════════════ PANTALLA INICIO ══════════════════ -->
+
+<div id="screen-intro" class="screen active">
+  <div class="scales-icon">⚖️</div>
+  <div class="subtitle">Objeto Virtual de Aprendizaje</div>
+  <h1 class="game-title">LEX QUEST</h1>
+  <p class="tagline">"Donde comienza el conocimiento de la ley, comienza la justicia."</p>
+  <div class="divider"></div>
+
+  <div class="name-section">
+    <label>✦ NOMBRE DEL JURISTA ✦</label>
+    <input type="text" id="player-name" placeholder="Ingresa tu nombre..." maxlength="30">
+  </div>
+
+<button class="btn-gold" onclick="startGame()">⚔ INICIAR MISIÓN ⚔</button>
+
+  <div class="divider"></div>
+  <div class="ornament">⚜ ⚜ ⚜</div>
+
+  <div class="levels-preview">
+    <div class="level-badge"><span class="level-icon">📜</span>Fuentes del Derecho</div>
+    <div class="level-badge"><span class="level-icon">⚖️</span>Normas Jurídicas</div>
+    <div class="level-badge"><span class="level-icon">🏛️</span>Ramas del Derecho</div>
+    <div class="level-badge"><span class="level-icon">👨‍⚖️</span>Sujetos de Derecho</div>
+    <div class="level-badge"><span class="level-icon">🔏</span>Actos Jurídicos</div>
+  </div>
+</div>
+
+<!-- ══════════════════ PANTALLA MAPA ══════════════════ -->
+
+<div id="screen-map" class="screen">
+  <div class="hud">
+    <div class="hud-item">⚔ <span id="hud-name" class="val">Jurista</span></div>
+    <div class="hud-item">✨ XP: <span id="hud-xp" class="val">0</span></div>
+    <div class="hud-item">⭐ <span id="hud-stars" class="val">0</span> / 15</div>
+    <div class="hud-item">🏆 <span id="hud-missions" class="val">0</span> / 5 Misiones</div>
+  </div>
+
+  <div class="map-title">⚜ MAPA DE MISIONES ⚜</div>
+  <p class="map-sub">Completa todas las misiones para obtener el pergamino del jurista</p>
+
+  <div class="map-grid" id="missions-grid"></div>
+</div>
+
+<!-- ══════════════════ PANTALLA QUIZ ══════════════════ -->
+
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-nav">
+      <button class="btn-back" onclick="goToMap()">← Mapa</button>
+      <div id="quiz-title-hud" style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.9rem;"></div>
+      <div class="quiz-progress" id="quiz-dots"></div>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+  </div>
+
+  <div class="question-box">
+    <div class="q-category" id="q-category"></div>
+    <div class="q-number" id="q-number"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="answers-grid" id="answers-grid"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">CONTINUAR →</button>
+  </div>
+</div>
+
+<!-- ══════════════════ PANTALLA RESULTADO MISIÓN ══════════════════ -->
+
+<div id="screen-result" class="screen">
+  <div class="result-stars" id="result-stars"></div>
+  <div class="result-title" id="result-title"></div>
+  <div class="result-score" id="result-score"></div>
+  <div class="result-xp" id="result-xp"></div>
+  <div class="result-fact" id="result-fact"></div>
+  <button class="btn-gold" onclick="goToMap()">🗺 VER MAPA DE MISIONES</button>
+</div>
+
+<!-- ══════════════════ PANTALLA FINAL ══════════════════ -->
+
+<div id="screen-final" class="screen">
+  <div class="trophy">🏆</div>
+  <div class="final-title">¡JURISTA CERTIFICADO!</div>
+  <div class="final-name" id="final-name"></div>
+  <div class="divider"></div>
+  <div class="final-stats" id="final-stats"></div>
+  <div class="certificate" id="certificate">
+    <div class="cert-text">⚖ Pergamino de Mérito — Lex Quest ⚖</div>
+    <div class="cert-name" id="cert-name"></div>
+    <div class="cert-body">
+      Ha completado con honor el curso<br>
+      <strong style="color:var(--gold-light)">Introducción al Derecho</strong><br>
+      demostrando dominio de las fuentes, normas, ramas,<br>sujetos y actos del ordenamiento jurídico.
+    </div>
+  </div>
+  <button class="btn-gold" onclick="resetGame()">⚔ JUGAR DE NUEVO</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATOS DEL JUEGO — 5 misiones × 5 preguntas
+// ══════════════════════════════════════════════
+const MISSIONS = [
+  {
+    id: 0,
+    icon: '📜',
+    name: 'Fuentes del Derecho',
+    desc: 'Descubre los orígenes de las normas jurídicas',
+    xpReward: 100,
+    fact: '<strong>Sabías que:</strong> La costumbre fue durante siglos la principal fuente del derecho antes de la codificación napoleónica de 1804, que influyó en casi todos los sistemas jurídicos de América Latina.',
+    questions: [
+      {
+        cat: 'Fuentes del Derecho',
+        text: '¿Cuál de las siguientes es considerada la fuente principal y de mayor jerarquía del ordenamiento jurídico colombiano?',
+        opts: ['La costumbre jurídica','La Constitución Política','La doctrina de los juristas','La jurisprudencia de la Corte'],
+        correct: 1,
+        explain: '✅ Correcto. La Constitución Política es la norma de normas (Art. 4 C.P.) y encabeza la pirámide normativa conocida como la jerarquía de Kelsen.'
+      },
+      {
+        cat: 'Fuentes del Derecho',
+        text: '¿Qué nombre recibe la práctica reiterada, uniforme y con convicción de obligatoriedad que constituye fuente del derecho?',
+        opts: ['Jurisprudencia','Doctrina','Costumbre jurídica','Principio general'],
+        correct: 2,
+        explain: '✅ Correcto. La costumbre jurídica requiere: repetición de actos, uniformidad, duración y la "opinio iuris" (convicción de que es obligatoria).'
+      },
+      {
+        cat: 'Fuentes del Derecho',
+        text: 'La "jurisprudencia" como fuente del derecho está constituida por:',
+        opts: ['Las opiniones de los abogados','Los decretos del Ejecutivo','Las decisiones reiteradas de los tribunales','Los tratados internacionales'],
+        correct: 2,
+        explain: '✅ Correcto. La jurisprudencia es el conjunto de decisiones reiteradas y concordantes de los tribunales sobre un mismo tema jurídico.'
+      },
+      {
+        cat: 'Fuentes del Derecho',
+        text: '¿Cómo se denomina la fuente del derecho conformada por los estudios y opiniones de los expertos en ciencias jurídicas?',
+        opts: ['Equidad','Doctrina','Analogía','Costumbre'],
+        correct: 1,
+        explain: '✅ Correcto. La doctrina es la fuente del derecho integrada por las obras, comentarios y análisis de los juristas, aunque no tiene fuerza vinculante directa.'
+      },
+      {
+        cat: 'Fuentes del Derecho',
+        text: 'La "jerarquía normativa" propuesta por Hans Kelsen se representa con una:',
+        opts: ['Esfera concéntrica','Pirámide escalonada','Línea de tiempo','Red de normas'],
+        correct: 1,
+        explain: '✅ Correcto. Kelsen propuso la "pirámide normativa": Constitución → Leyes → Decretos → Reglamentos, donde cada nivel inferior debe respetar al superior.'
+      }
+    ]
+  },
+  {
+    id: 1,
+    icon: '⚖️',
+    name: 'La Norma Jurídica',
+    desc: 'Comprende la estructura y tipos de normas',
+    xpReward: 120,
+    fact: '<strong>Sabías que:</strong> Hans Kelsen desarrolló la "Teoría Pura del Derecho" para separar el estudio jurídico de la moral y la política, creando una ciencia del derecho puramente formal.',
+    questions: [
+      {
+        cat: 'Norma Jurídica',
+        text: 'Una norma jurídica se diferencia de una norma moral principalmente porque la norma jurídica es:',
+        opts: ['Opcional y flexible','Coercitiva y heterónoma','Basada en valores éticos','Producto de la conciencia individual'],
+        correct: 1,
+        explain: '✅ Correcto. La norma jurídica es coercitiva (su incumplimiento genera una sanción estatal) y heterónoma (es impuesta desde el exterior, no depende de la voluntad del sujeto).'
+      },
+      {
+        cat: 'Norma Jurídica',
+        text: 'La estructura lógica de la norma jurídica según Kelsen se puede expresar como:',
+        opts: ['Si → entonces → siempre','Supuesto de hecho → debe ser → consecuencia jurídica','Acción → reacción → sanción','Obligación → libertad → prohibición'],
+        correct: 1,
+        explain: '✅ Correcto. Kelsen define la norma como: "Si ocurre el supuesto de hecho (H), debe ser la consecuencia jurídica (C)". Es un juicio hipotético.'
+      },
+      {
+        cat: 'Norma Jurídica',
+        text: '¿Qué tipo de norma jurídica impone un deber de acción, es decir, obliga a hacer algo?',
+        opts: ['Norma prohibitiva','Norma permisiva','Norma preceptiva','Norma dispositiva'],
+        correct: 2,
+        explain: '✅ Correcto. Las normas preceptivas o imperativas mandan hacer algo ("debes pagar impuestos"). Las prohibitivas mandan no hacer, y las permisivas autorizan conductas.'
+      },
+      {
+        cat: 'Norma Jurídica',
+        text: '¿Cuál es el principio que establece que la ley posterior deroga a la ley anterior sobre la misma materia?',
+        opts: ['Lex specialis','Lex superior','Lex posterior','Lex generalis'],
+        correct: 2,
+        explain: '✅ Correcto. El principio "Lex posterior derogat priori" establece que la norma más reciente prevalece sobre la anterior cuando regulan la misma materia.'
+      },
+      {
+        cat: 'Norma Jurídica',
+        text: 'Una norma jurídica que NO puede ser modificada por acuerdo entre las partes se denomina:',
+        opts: ['Dispositiva','Supletoria','De orden público (imperativa)','Facultativa'],
+        correct: 2,
+        explain: '✅ Correcto. Las normas de orden público son irrenunciables e inmodificables por la voluntad de los particulares. Ej.: normas laborales mínimas, normas constitucionales.'
+      }
+    ]
+  },
+  {
+    id: 2,
+    icon: '🏛️',
+    name: 'Ramas del Derecho',
+    desc: 'Explora la división del ordenamiento jurídico',
+    xpReward: 130,
+    fact: '<strong>Sabías que:</strong> La división entre Derecho Público y Privado proviene del jurista romano Ulpiano (siglo II d.C.), quien decía que el Derecho Público atañe a la organización del Estado romano y el Privado a la utilidad de los particulares.',
+    questions: [
+      {
+        cat: 'Ramas del Derecho',
+        text: '¿Cuál es el criterio clásico para distinguir el Derecho Público del Derecho Privado?',
+        opts: ['El idioma del contrato','La participación del Estado en posición de poder','El número de partes involucradas','El valor económico del acto'],
+        correct: 1,
+        explain: '✅ Correcto. En el Derecho Público el Estado actúa en posición de supremacía (poder público). En el Derecho Privado las partes se relacionan en igualdad de condiciones.'
+      },
+      {
+        cat: 'Ramas del Derecho',
+        text: '¿A cuál rama del derecho pertenece la regulación de los contratos entre empresas privadas?',
+        opts: ['Derecho Constitucional','Derecho Penal','Derecho Comercial (Privado)','Derecho Administrativo'],
+        correct: 2,
+        explain: '✅ Correcto. El Derecho Comercial regula los actos de comercio y las relaciones entre comerciantes. Pertenece al Derecho Privado, junto con el Derecho Civil.'
+      },
+      {
+        cat: 'Ramas del Derecho',
+        text: 'La rama del derecho que regula la estructura, funcionamiento y límites del poder estatal se llama:',
+        opts: ['Derecho Laboral','Derecho Constitucional','Derecho Internacional','Derecho Procesal'],
+        correct: 1,
+        explain: '✅ Correcto. El Derecho Constitucional estudia la Constitución, los derechos fundamentales, la organización del Estado y la división de poderes.'
+      },
+      {
+        cat: 'Ramas del Derecho',
+        text: '¿Qué rama del derecho regula las conductas que el Estado considera más graves y les asigna penas privativas de libertad?',
+        opts: ['Derecho Civil','Derecho Penal','Derecho Tributario','Derecho de Familia'],
+        correct: 1,
+        explain: '✅ Correcto. El Derecho Penal (rama del Derecho Público) define los delitos y establece las penas. Se rige por el principio "no hay delito sin ley previa" (nullum crimen sine lege).'
+      },
+      {
+        cat: 'Ramas del Derecho',
+        text: '¿Cuál de estos conceptos pertenece al Derecho Internacional Privado?',
+        opts: ['Tratados entre Estados soberanos','Conflicto de leyes entre distintos países en casos privados','Corte Penal Internacional','Derecho humanitario bélico'],
+        correct: 1,
+        explain: '✅ Correcto. El D.I. Privado resuelve qué ley aplica cuando un contrato, matrimonio u otro acto involucra personas o bienes de distintos países.'
+      }
+    ]
+  },
+  {
+    id: 3,
+    icon: '👨‍⚖️',
+    name: 'Sujetos de Derecho',
+    desc: 'Conoce quiénes son titulares de derechos',
+    xpReward: 140,
+    fact: '<strong>Sabías que:</strong> En el derecho romano antiguo, los esclavos no eran sujetos de derecho sino "objetos": no tenían personalidad jurídica. La abolición de la esclavitud marcó un hito fundamental en la extensión de la personalidad jurídica a todos los seres humanos.',
+    questions: [
+      {
+        cat: 'Sujetos de Derecho',
+        text: '¿Qué concepto jurídico designa la aptitud para ser titular de derechos y obligaciones?',
+        opts: ['Capacidad de ejercicio','Personalidad jurídica','Legitimación procesal','Representación legal'],
+        correct: 1,
+        explain: '✅ Correcto. La personalidad jurídica es el reconocimiento que hace el ordenamiento para que un ente (persona natural o jurídica) pueda ser sujeto de derechos y obligaciones.'
+      },
+      {
+        cat: 'Sujetos de Derecho',
+        text: 'En el derecho colombiano, la persona natural adquiere personalidad jurídica:',
+        opts: ['Al cumplir 18 años','Desde el momento de la concepción','Con el nacimiento vivo','Al obtener cédula de ciudadanía'],
+        correct: 2,
+        explain: '✅ Correcto. Según el Código Civil colombiano (Art. 90), la existencia legal de toda persona principia al nacer, es decir, con la separación completa de la madre y la sobrevivencia un instante.'
+      },
+      {
+        cat: 'Sujetos de Derecho',
+        text: '¿Cuál es la diferencia entre capacidad jurídica (de goce) y capacidad de ejercicio?',
+        opts: [
+          'Son conceptos idénticos',
+          'La de goce es tener derechos; la de ejercicio es poder ejercerlos por sí mismo',
+          'La de goce aplica a personas jurídicas y la de ejercicio a naturales',
+          'La de ejercicio se adquiere al nacer y la de goce a los 18 años'
+        ],
+        correct: 1,
+        explain: '✅ Correcto. Un niño tiene capacidad de goce (es titular de derechos) pero no de ejercicio (no puede actuar directamente en contratos). Sus padres actúan como representantes legales.'
+      },
+      {
+        cat: 'Sujetos de Derecho',
+        text: '¿Qué tipo de persona jurídica se constituye para obtener lucro y repartirlo entre sus socios?',
+        opts: ['Fundación','Asociación sin ánimo de lucro','Sociedad mercantil','Corporación pública'],
+        correct: 2,
+        explain: '✅ Correcto. Las sociedades mercantiles (S.A.S., Ltda., S.A., etc.) son personas jurídicas con ánimo de lucro. Las fundaciones y asociaciones, en cambio, no persiguen repartir ganancias.'
+      },
+      {
+        cat: 'Sujetos de Derecho',
+        text: 'La figura del "curador" en derecho existe para:',
+        opts: [
+          'Representar al Estado en juicio',
+          'Representar a personas con incapacidad de ejercicio',
+          'Mediar en conflictos laborales',
+          'Administrar bienes del Estado'
+        ],
+        correct: 1,
+        explain: '✅ Correcto. El curador (o guardador) es designado para representar y proteger a las personas declaradas en interdicción o que tienen incapacidad de ejercicio, supliendo su voluntad en actos jurídicos.'
+      }
+    ]
+  },
+  {
+    id: 4,
+    icon: '🔏',
+    name: 'Actos Jurídicos',
+    desc: 'Domina los hechos y actos que crean derecho',
+    xpReward: 150,
+    fact: '<strong>Sabías que:</strong> El contrato más antiguo que se conserva data del año 2600 a.C. en Mesopotamia: era una tablilla de arcilla que registraba la venta de un campo. ¡Los sumerios ya aplicaban elementos del acto jurídico!',
+    questions: [
+      {
+        cat: 'Actos Jurídicos',
+        text: '¿Cuál es la principal diferencia entre un "hecho jurídico" y un "acto jurídico"?',
+        opts: [
+          'El hecho es siempre ilícito y el acto siempre lícito',
+          'El acto requiere la voluntad consciente del sujeto; el hecho no necesariamente',
+          'El hecho produce efectos solo penales y el acto solo civiles',
+          'No hay diferencia, son sinónimos'
+        ],
+        correct: 1,
+        explain: '✅ Correcto. El acto jurídico es un hecho voluntario y consciente que busca producir efectos jurídicos (un contrato). El hecho jurídico puede ser involuntario (un terremoto, un nacimiento).'
+      },
+      {
+        cat: 'Actos Jurídicos',
+        text: 'Para que un contrato sea válido se requieren, entre otros, los elementos esenciales. ¿Cuál NO es un elemento esencial del contrato?',
+        opts: ['Consentimiento libre de vicios','Objeto lícito','Causa lícita','Inscripción en registro público'],
+        correct: 3,
+        explain: '✅ Correcto. Los elementos esenciales son: consentimiento, capacidad, objeto lícito y causa lícita. La inscripción en registro es un requisito de oponibilidad o publicidad, no de validez en todos los contratos.'
+      },
+      {
+        cat: 'Actos Jurídicos',
+        text: '¿Qué vicio del consentimiento se presenta cuando alguien firma un contrato por temor a un mal grave e inminente?',
+        opts: ['Error','Dolo','Fuerza (violencia)','Lesión enorme'],
+        correct: 2,
+        explain: '✅ Correcto. La fuerza o violencia es el vicio del consentimiento que consiste en ejercer presión física o moral sobre una persona para que contrate. Hace anulable el contrato.'
+      },
+      {
+        cat: 'Actos Jurídicos',
+        text: 'Un contrato es "nulo de pleno derecho" (nulidad absoluta) cuando:',
+        opts: [
+          'Una de las partes es menor de edad',
+          'Falta uno de sus elementos esenciales o viola el orden público',
+          'No se firmó ante notario',
+          'Se celebró un domingo'
+        ],
+        correct: 1,
+        explain: '✅ Correcto. La nulidad absoluta opera cuando falta un elemento esencial (objeto, causa, consentimiento) o cuando el contrato viola normas imperativas o de orden público. No puede sanearse por ratificación.'
+      },
+      {
+        cat: 'Actos Jurídicos',
+        text: '¿Cómo se denomina el acto jurídico unilateral por el que una persona decide el destino de sus bienes para después de su muerte?',
+        opts: ['Donación','Fideicomiso','Testamento','Legado'],
+        correct: 2,
+        explain: '✅ Correcto. El testamento es un acto jurídico unilateral, solemne y revocable mediante el cual una persona (testador) dispone de sus bienes para cuando fallezca. Es el acto jurídico mortis causa por excelencia.'
+      }
+    ]
+  }
+];
+
+// ══════════════════════════════════
+//  ESTADO DEL JUEGO
+// ══════════════════════════════════
+let state = {
+  playerName: 'Jurista',
+  xp: 0,
+  totalStars: 0,
+  missionsDone: [],
+  missionStars: {},
+  currentMission: null,
+  currentQ: 0,
+  currentScore: 0,
+  answered: false,
+  timer: null,
+  timeLeft: 0
+};
+
+// ══════════════════════════════════
+//  NAVEGACIÓN
+// ══════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startGame() {
+  const n = document.getElementById('player-name').value.trim();
+  state.playerName = n || 'Jurista';
+  renderMap();
+  showScreen('screen-map');
+}
+
+function goToMap() {
+  clearInterval(state.timer);
+  renderMap();
+  showScreen('screen-map');
+}
+
+function resetGame() {
+  state = { playerName:'Jurista', xp:0, totalStars:0, missionsDone:[], missionStars:{}, currentMission:null, currentQ:0, currentScore:0, answered:false, timer:null, timeLeft:0 };
+  document.getElementById('player-name').value = '';
+  showScreen('screen-intro');
+}
+
+// ══════════════════════════════════
+//  MAPA
+// ══════════════════════════════════
+function renderMap() {
+  document.getElementById('hud-name').textContent = state.playerName;
+  document.getElementById('hud-xp').textContent = state.xp;
+  document.getElementById('hud-stars').textContent = state.totalStars;
+  document.getElementById('hud-missions').textContent = state.missionsDone.length;
+
+  const grid = document.getElementById('missions-grid');
+  grid.innerHTML = '';
+
+  MISSIONS.forEach((m, i) => {
+    const done = state.missionsDone.includes(i);
+    const locked = i > 0 && !state.missionsDone.includes(i-1);
+    const stars = state.missionStars[i] || 0;
+
+    const card = document.createElement('div');
+    card.className = 'mission-card' + (locked ? ' locked-card' : '') + (done ? ' completed-card' : '');
+    card.innerHTML = `
+      <div class="mission-icon">${m.icon}</div>
+      <div class="mission-num">Misión ${i+1}</div>
+      <div class="mission-name">${m.name}</div>
+      <div class="mission-desc">${m.desc}</div>
+      <div class="mission-stars">${done ? renderStars(stars) : '☆☆☆'}</div>
+      <div class="mission-xp">${done ? `✨ ${m.xpReward} XP obtenidos` : `✨ Gana hasta ${m.xpReward} XP`}</div>
+      ${locked ? '<div style="margin-top:8px;font-size:0.75rem;color:var(--gold-dark);font-family:Cinzel,serif;">🔒 BLOQUEADO</div>' : ''}
+    `;
+    if (!locked) card.onclick = () => startMission(i);
+    grid.appendChild(card);
+  });
+}
+
+function renderStars(n) {
+  return '⭐'.repeat(n) + '☆'.repeat(3-n);
+}
+
+// ══════════════════════════════════
+//  MISIÓN / QUIZ
+// ══════════════════════════════════
+function startMission(missionId) {
+  state.currentMission = missionId;
+  state.currentQ = 0;
+  state.currentScore = 0;
+  showScreen('screen-quiz');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const mission = MISSIONS[state.currentMission];
+  const q = mission.questions[state.currentQ];
+  const total = mission.questions.length;
+
+  state.answered = false;
+  clearInterval(state.timer);
+
+  // header
+  document.getElementById('quiz-title-hud').textContent = mission.icon + ' ' + mission.name;
+
+  // dots
+  const dots = document.getElementById('quiz-dots');
+  dots.innerHTML = '';
+  for (let i=0; i<total; i++) {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i < state.currentQ ? ' done' : i === state.currentQ ? ' current' : '');
+    dots.appendChild(d);
+  }
+
+  // question
+  document.getElementById('q-category').textContent = q.cat;
+  document.getElementById('q-number').textContent = `Pregunta ${state.currentQ+1} de ${total}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  // answers
+  const grid = document.getElementById('answers-grid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.innerHTML = `<span class="answer-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+
+  // feedback & next
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.textContent = '';
+  document.getElementById('btn-next').className = 'btn-next';
+
+  // timer (20 s)
+  state.timeLeft = 20;
+  updateTimer();
+  state.timer = setInterval(() => {
+    state.timeLeft -= 0.1;
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      updateTimer();
+      if (!state.answered) timeOut();
+    } else {
+      updateTimer();
+    }
+  }, 100);
+}
+
+function updateTimer() {
+  const pct = (state.timeLeft / 20) * 100;
+  document.getElementById('timer-fill').style.width = pct + '%';
+}
+
+function timeOut() {
+  clearInterval(state.timer);
+  state.answered = true;
+  const q = MISSIONS[state.currentMission].questions[state.currentQ];
+  const btns = document.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[q.correct].classList.add('correct');
+  showFeedback('⏱ ¡Tiempo agotado! ' + q.explain, false);
+}
+
+function selectAnswer(idx) {
+  if (state.answered) return;
+  clearInterval(state.timer);
+  state.answered = true;
+
+  const q = MISSIONS[state.currentMission].questions[state.currentQ];
+  const btns = document.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (idx === q.correct) {
+    btns[idx].classList.add('correct');
+    state.currentScore++;
+    showFeedback(q.explain, true);
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    showFeedback('❌ Respuesta incorrecta. ' + q.explain, false);
+  }
+}
+
+function showFeedback(msg, ok) {
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box show ' + (ok ? 'ok' : 'fail');
+  fb.innerHTML = msg;
+  document.getElementById('btn-next').className = 'btn-next show';
+}
+
+function nextQuestion() {
+  const mission = MISSIONS[state.currentMission];
+  state.currentQ++;
+  if (state.currentQ >= mission.questions.length) {
+    finishMission();
+  } else {
+    loadQuestion();
+  }
+}
+
+// ══════════════════════════════════
+//  FIN DE MISIÓN
+// ══════════════════════════════════
+function finishMission() {
+  clearInterval(state.timer);
+  const mission = MISSIONS[state.currentMission];
+  const score = state.currentScore;
+  const total = mission.questions.length;
+
+  let stars = 0;
+  if (score === total) stars = 3;
+  else if (score >= total * 0.6) stars = 2;
+  else if (score >= 1) stars = 1;
+
+  const prevStars = state.missionStars[state.currentMission] || 0;
+  const starsDiff = Math.max(0, stars - prevStars);
+
+  state.missionStars[state.currentMission] = Math.max(prevStars, stars);
+  if (!state.missionsDone.includes(state.currentMission)) {
+    state.missionsDone.push(state.currentMission);
+  }
+
+  const xpGained = Math.round(mission.xpReward * (score / total));
+  state.xp += xpGained;
+  state.totalStars = Object.values(state.missionStars).reduce((a,b)=>a+b,0);
+
+  // Títulos según puntaje
+  let title, emoji;
+  if (score === total) { title = '¡JURIS DOCTOR!'; emoji = '🏆🏆🏆'; }
+  else if (score >= 3) { title = '¡BIEN, ABOGADO!'; emoji = '⭐⭐⭐'; }
+  else if (score >= 2) { title = '¡EN CAMINO!'; emoji = '⭐⭐'; }
+  else { title = '¡SIGUE ESTUDIANDO!'; emoji = '⭐'; }
+
+  document.getElementById('result-stars').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-score').textContent = `Respuestas correctas: ${score} / ${total}`;
+  document.getElementById('result-xp').textContent = `+${xpGained} XP ganados · ${renderStars(stars)}`;
+  document.getElementById('result-fact').innerHTML = mission.fact;
+
+  showScreen('screen-result');
+
+  // ¿Se completó todo?
+  if (state.missionsDone.length === MISSIONS.length) {
+    setTimeout(() => showFinalScreen(), 2000);
+  }
+}
+
+// ══════════════════════════════════
+//  PANTALLA FINAL
+// ══════════════════════════════════
+function showFinalScreen() {
+  document.getElementById('final-name').textContent = state.playerName;
+  document.getElementById('cert-name').textContent = state.playerName;
+
+  const accuracy = MISSIONS.reduce((acc, m, i) => {
+    return acc + (state.missionStars[i] || 0);
+  }, 0);
+
+  document.getElementById('final-stats').innerHTML = `
+    <div class="stat-box"><span class="stat-val">${state.xp}</span><div class="stat-lbl">XP Total</div></div>
+    <div class="stat-box"><span class="stat-val">${state.totalStars}</span><div class="stat-lbl">Estrellas</div></div>
+    <div class="stat-box"><span class="stat-val">5/5</span><div class="stat-lbl">Misiones</div></div>
+    <div class="stat-box"><span class="stat-val">${getGrade()}</span><div class="stat-lbl">Nivel</div></div>
+  `;
+
+  showScreen('screen-final');
+}
+
+function getGrade() {
+  const total = state.totalStars;
+  if (total >= 13) return '🥇 S';
+  if (total >= 10) return '🥈 A';
+  if (total >= 7) return '🥉 B';
+  return '📚 C';
+}
+</script>
+
+</body>
+</html>
